@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gabut</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+</head>
+<body>
+    <h2>Halooo, ini kalkulator</h2>
+    <div class="theme-toggle">
+        <input type="checkbox" id="theme-switch" onclick="toggleTheme()">
+        <label for="theme-switch" class="switch-label">
+ <div class="ball"></div>
+        </label>
+    </div>
+    <div class="wrapper">
+        <div id="display" class="screen">0</div> 
+        <div class="button-group"> 
+            <button class="button" onclick="appendNumber('0')">0</button>
+            <button class="button" onclick="appendNumber('1')">1</button>
+            <button class="button" onclick="appendNumber('2')">2</button>
+            <button class="button" onclick="appendNumber('3')">3</button>
+            <button class="button" onclick="appendNumber('4')">4</button>
+            <button class="button" onclick="appendNumber('5')">5</button>
+            <button class="button" onclick="appendNumber('6')">6</button>
+            <button class="button" onclick="appendNumber('7')">7</button>
+            <button class="button" onclick="appendNumber('8')">8</button>
+            <button class="button" onclick="appendNumber('9')">9</button>
+            <button class="button operator" onclick="chooseOperation('+')">+</button>
+            <button class="button operator" onclick="chooseOperation('-')">-</button>
+            <button class="button operator" onclick="chooseOperation('*')">×</button>
+            <button class="button operator" onclick="chooseOperation('/')">÷</button>
+            <button id="clear" class="button" onclick="clearDisplay()">AC</button>
+            <button id="equals" class="button" onclick="compute()">=</button>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

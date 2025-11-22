@@ -1,0 +1,307 @@
+/* --- DEFINISI VARIABEL WARNA (DARK MODE - DEFAULT) --- */
+:root {
+    --bg-color: #0d1117; /* Background Super Gelap */
+    --calc-bg-blur: rgba(255, 255, 255, 0.05); /* Latar buram Glassmorphism */
+    --display-bg: rgba(0, 0, 0, 0.4); /* Layar transparan gelap */
+    --text-color: #ffffff;
+    --number-color: #f0f6fc;
+    --operator-color: #64b5f6; /* Biru langit (lebih halus) */
+    --equals-color: #4caf50; /* Hijau (lebih tenang) */
+    --clear-color: #ef5350; /* Merah (lebih soft) */
+    --button-bg: rgba(255, 255, 255, 0.1); /* Tombol transparan */
+    --button-hover-bg: rgba(255, 255, 255, 0.15);
+    --toggle-track: #2a2a2a;
+    --border-color: rgba(255, 255, 255, 0.1); /* Garis tepi tipis */
+    --shadow-color: rgba(0, 0, 0, 0.6);
+}
+
+/* --- LIGHT MODE VARIABEL (Warna lebih cerah tapi tetap halus) --- */
+.light-mode {
+    --bg-color: #f0f2f5;
+    --calc-bg-blur: rgba(255, 255, 255, 0.8);
+    --display-bg: rgba(255, 255, 255, 0.6);
+    --text-color: #24292e;
+    --number-color: #333333;
+    --operator-color: #2196f3; 
+    --equals-color: #4caf50; 
+    --clear-color: #f44336; 
+    --button-bg: rgba(255, 255, 255, 0.7);
+    --button-hover-bg: rgba(255, 255, 255, 0.9);
+    --toggle-track: #b0b0b0;
+    --border-color: rgba(0, 0, 0, 0.1);
+    --shadow-color: rgba(0, 0, 0, 0.15);
+}
+
+/* --- BASE STYLES --- */
+
+body {
+    font-family: 'Poppins', sans-serif; 
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    margin: 0;
+    background-color: var(--bg-color); 
+    color: var(--text-color);
+    transition: background-color 0.8s ease-in-out; 
+    /* Tambahkan latar belakang gradien lembut di body */
+    background-image: linear-gradient(135deg, var(--bg-color) 0%, #2c3e50 100%); 
+}
+
+h2 {
+    margin-bottom: 25px;
+    color: var(--text-color);
+    transition: color 0.5s;
+    text-shadow: 0 0 5px var(--text-color);
+}
+
+.wrapper {
+    background-color: var(--calc-bg-blur);
+    padding: 30px;
+    border-radius: 25px;
+    /* Efek Glassmorphism: blur background */
+    backdrop-filter: blur(10px); 
+    -webkit-backdrop-filter: blur(10px); 
+    /* Shadow dan Border yang lebih halus */
+    box-shadow: 
+        0 8px 32px 0 var(--shadow-color),
+        0 0 100px rgba(70, 130, 180, 0.1) inset; /* Soft inner glow */
+    width: 320px;
+    border: 1px solid var(--border-color);
+    transition: background-color 0.8s, box-shadow 0.8s, border 0.8s;
+}
+
+#display {
+    background-color: var(--display-bg);
+    color: var(--text-color);
+    font-size: 3.2em; /* Lebih besar */
+    padding: 20px;
+    text-align: right;
+    border-radius: 15px;
+    margin-bottom: 25px;
+    min-height: 60px;
+    box-shadow: inset 0 4px 10px rgba(0, 0, 0, 0.5);
+    overflow: hidden; 
+    line-height: 1.2;
+    transition: background-color 0.5s, color 0.5s;
+    /* Efek teks glow */
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.5); 
+}
+
+.button-group {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); 
+    gap: 12px;
+}
+
+.button {
+    background-color: var(--button-bg);
+    color: var(--number-color);
+    border: none;
+    border-radius: 15px; /* Sedikit lebih kotak, lebih minimalis */
+    padding: 15px;
+    font-size: 1.4em;
+    cursor: pointer;
+    transition: 
+        transform 0.15s cubic-bezier(0.68, -0.55, 0.265, 1.55), /* Bounce saat aktif */
+        box-shadow 0.3s ease,
+        background-color 0.3s,
+        color 0.3s; 
+    font-weight: 600;
+    /* Tepi tombol lebih lembut */
+    border: 1px solid rgba(255, 255, 255, 0.05); 
+}
+
+.button.zero {
+    grid-column: span 2;
+}
+
+/* --- ANIMASI & HOVER --- */
+
+.button:active {
+    transform: scale(0.9); /* Sedikit menyusut */
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.5); /* Efek tertekan ke dalam */
+}
+
+.button:hover {
+    background-color: var(--button-hover-bg);
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.1); /* Soft glow saat hover */
+}
+
+
+/* --- OPERATOR STYLING --- */
+
+.operator {
+    background-color: var(--operator-color);
+    color: var(--bg-color);
+    /* Ganti box-shadow jadi filter glow halus */
+    filter: drop-shadow(0 0 8px var(--operator-color));
+}
+
+.operator:hover {
+    filter: drop-shadow(0 0 12px var(--operator-color)) brightness(1.1); 
+}
+
+#clear {
+    background-color: var(--clear-color);
+    color: var(--text-color);
+    filter: drop-shadow(0 0 8px var(--clear-color));
+}
+
+#clear:hover {
+    filter: drop-shadow(0 0 12px var(--clear-color)) brightness(1.1);
+}
+
+#equals {
+    grid-column: span 2; 
+    background-color: var(--equals-color);
+    color: var(--bg-color);
+    filter: drop-shadow(0 0 10px var(--equals-color));
+}
+
+#equals:hover {
+    filter: drop-shadow(0 0 15px var(--equals-color)) brightness(1.1);
+}
+
+/* --- STYLING TOGGLE SWITCH (Perbaikan final) --- */
+
+.theme-toggle {
+    /* Hapus properti sebelumnya dan ganti dengan penempatan fixed/absolute */
+    position: absolute; /* Posisikan relatif terhadap body */
+    top: 20px; /* Jarak dari atas */
+    right: 20px; /* Jarak dari kanan */
+    z-index: 50; /* Pastikan di atas semua elemen lain */
+    margin-bottom: 0; /* Hapus margin yang tidak perlu */
+    align-self: unset; 
+}
+
+#theme-switch {
+    display: none;
+}
+
+.switch-label {
+    display: block;
+    width: 60px;
+    height: 30px;
+    background: var(--toggle-track); 
+    border-radius: 15px;
+    cursor: pointer;
+    position: relative;
+    transition: background 0.3s;
+    box-shadow: inset 0 2px 4px var(--shadow-color);
+    z-index: 10; 
+}
+
+.ball {
+    width: 26px;
+    height: 26px;
+    background: var(--number-color); 
+    border-radius: 50%;
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    transition: transform 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55), background 0.3s;
+    box-shadow: 0 1px 4px var(--shadow-color);
+}
+
+/* Saat checkbox dicentang, pindahkan bola ke kanan */
+#theme-switch:checked + .switch-label .ball {
+    transform: translateX(30px);
+}
+
+.light-mode #theme-switch:checked + .switch-label .ball {
+     background: #ffecb3; 
+}
+
+/* Icon (bulan dan matahari) */
+.icon {
+    position: absolute;
+    font-size: 1.2em;
+    line-height: 30px;
+    opacity: 1;
+    transition: opacity 0.3s, color 0.3s;
+    z-index: 15; 
+    pointer-events: none;
+    text-shadow: 0 0 3px rgba(0, 0, 0, 0.5); /* Shadow tipis biar ikon lebih menonjol */
+}
+
+/* Bulan di kiri */
+.switch-label .icon:nth-child(1) {
+    left: 5px;
+    color: #ffd700;
+}
+
+/* Matahari di kanan */
+.switch-label .icon:nth-child(2) {
+    right: 5px;
+    color: #ff9900;
+    opacity: 0; 
+}
+
+/* Saat checked (light mode) */
+#theme-switch:checked + .switch-label .icon:nth-child(1) {
+    opacity: 0;
+}
+
+#theme-switch:checked + .switch-label .icon:nth-child(2) {
+    opacity: 1;
+    color: #f39c12;
+}
+
+/* Penyesuaian Light Mode untuk ikon */
+.light-mode .switch-label .icon:nth-child(1) {
+    color: #333333;
+}
+.light-mode .switch-label .icon:nth-child(2) {
+    color: #f39c12;
+}
+
+/* --- 📱 RESPONSIFITAS (MEDIA QUERIES) 📱 --- */
+
+@media (max-width: 480px) {
+    /* Ketika lebar layar kurang dari 480px (cocok buat HP) */
+
+    body {
+        /* Hapus gradien di HP biar ringan */
+        background-image: none; 
+        /* Pastikan kalkulator pas di layar */
+        padding: 10px; 
+    }
+
+    h2 {
+        font-size: 1.5em;
+        margin-bottom: 15px;
+        margin-top: 50px; /* Biar nggak ketimpa toggle */
+    }
+
+    .wrapper {
+        width: 95vw; /* Ambil hampir semua lebar layar */
+        max-width: 350px; /* Batasi maksimal */
+        padding: 20px;
+        border-radius: 15px; /* Lebih halus di HP */
+    }
+
+    #display {
+        font-size: 2.5em; /* Kecilkan font layar */
+        padding: 15px;
+        min-height: 50px;
+        margin-bottom: 15px;
+    }
+
+    .button-group {
+        gap: 8px; /* Kecilkan jarak antar tombol */
+    }
+
+    .button {
+        padding: 12px;
+        font-size: 1.3em;
+        border-radius: 12px;
+    }
+    
+    .theme-toggle {
+        /* Pindahkan toggle biar pas di pojok HP */
+        top: 15px;
+        right: 15px;
+    }
+}
